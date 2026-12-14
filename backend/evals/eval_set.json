@@ -1,0 +1,13 @@
+[
+  {"question": "How many days do customers have to ask for a refund?", "doc": "refund-policy.md", "reference": "Customers can ask for a refund within 30 days of the invoice date."},
+  {"question": "Who has to approve a refund of ₹20,000?", "doc": "refund-policy.md", "reference": "Refunds above ₹5,000 need approval from a finance lead."},
+  {"question": "How long until the refund shows up on my card?", "doc": "refund-policy.md", "reference": "Refunds go back to the original payment method within 5-7 working days."},
+  {"question": "Are annual plans refunded in full?", "doc": "refund-policy.md", "reference": "Annual plans are refunded pro-rata for unused full months."},
+  {"question": "What is the first response time for a P1 incident?", "doc": "support-sla.md", "reference": "P1 first response is 30 minutes."},
+  {"question": "What are the support hours?", "doc": "support-sla.md", "reference": "9am to 9pm IST, Monday to Saturday; P1 is 24x7."},
+  {"question": "Do enterprise customers get an account manager?", "doc": "support-sla.md", "reference": "Enterprise customers get a named account manager and a monthly review call."},
+  {"question": "How much is the Growth plan?", "doc": "plans.md", "reference": "Growth is ₹4,999 per month for up to 25 users."},
+  {"question": "Which plan includes SSO and audit logs?", "doc": "plans.md", "reference": "Enterprise includes SSO and audit logs."},
+  {"question": "What happens when I downgrade my plan?", "doc": "plans.md", "reference": "Downgrades take effect at the next billing date."},
+  {"question": "Is there a discount for paying yearly?", "doc": "plans.md", "reference": "Annual billing gives two months free on Starter and Growth."}
+]
