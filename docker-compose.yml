@@ -1,0 +1,35 @@
+name: ops-assistant
+
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      DB_PATH: /srv/data/ops.db
+    ports: ["8000:8000"]
+    depends_on: [qdrant]
+
+  frontend:
+    build: ./frontend
+    environment:
+      DATABASE_URL: postgresql://ops:ops@postgres:5432/ops
+      NEXT_PUBLIC_AGENT_WS_URL: ws://localhost:8000
+    ports: ["3000:3000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    ports: ["6333:6333"]
+    volumes: [qdrant:/qdrant/storage]
+
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: ops, POSTGRES_PASSWORD: ops, POSTGRES_DB: ops }
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "ops"], interval: 5s, retries: 10 }
+
+volumes:
+  qdrant:
+  pg:

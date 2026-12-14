@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: backend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install ".[dev,crew,autogen,stores]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: retrieval eval gate (hit@3 must stay >= 0.9)
+        run: python -m evals.retrieval_eval --min-hit3 0.9
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: ops, POSTGRES_PASSWORD: ops, POSTGRES_DB: ops }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ops" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://ops:ops@localhost:5432/ops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npx prisma migrate deploy
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
