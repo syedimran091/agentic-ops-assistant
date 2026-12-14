@@ -1,0 +1,43 @@
+[project]
+name = "agentic-ops-assistant"
+version = "0.1.0"
+description = "Support-ops agents: LangGraph workflow with human approval, MCP tools, cited RAG."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic-settings>=2.4",
+  "langgraph>=0.6",
+  "langchain-core>=0.3",
+  "langchain-openai>=0.2",
+  "langchain-anthropic>=0.2",
+  "langchain-ollama>=0.2",
+  "llama-index-core>=0.12",
+  "llama-index-vector-stores-qdrant>=0.4",
+  "qdrant-client>=1.12",
+  "mcp>=2.0",
+  "openai-agents>=0.3",
+  "strawberry-graphql>=0.240",
+  "langfuse>=3.0",
+  "langsmith>=0.2",
+]
+
+[project.optional-dependencies]
+crew = ["crewai>=0.80"]
+autogen = ["autogen-agentchat>=0.4", "autogen-ext[openai]>=0.4"]
+eval = ["ragas>=0.2", "datasets"]
+stores = ["chromadb", "llama-index-vector-stores-chroma", "pinecone", "llama-index-vector-stores-pinecone"]
+hf = ["llama-index-embeddings-huggingface"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "pytest-timeout", "ruff>=0.6", "httpx"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
